@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAND CORP — Créez un groupe légendaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Décor de scène -->
+  <div class="stage" aria-hidden="true">
+    <div class="spot spot-a"></div>
+    <div class="spot spot-b"></div>
+    <div class="spot spot-c"></div>
+    <div class="haze"></div>
+    <div class="floor"></div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="logo-mini">BAND<span>·</span>CORP</div>
+    <div class="topbar-right">
+      <div id="progress" class="progress hidden"></div>
+      <button class="icon-btn lang-btn" id="btn-lang" title="Français / English">EN</button>
+      <button class="icon-btn" id="btn-music" title="Musique d'ambiance" data-i18n-title="musicTitle">🔊</button>
+      <button class="icon-btn" id="btn-settings" title="Réglages" data-i18n-title="settingsBtnTitle">⚙️</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <!-- Réglages -->
+  <dialog id="settings">
+    <form method="dialog" class="settings-card">
+      <h2 data-i18n="settingsTitle">Réglages</h2>
+      <label for="lang" data-i18n="langLabel">Langue / Language</label>
+      <select id="lang">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+      <label for="api-key" data-i18n="apiKeyLabel">Clé API Claude (facultative)</label>
+      <input id="api-key" type="password" placeholder="sk-ant-..." autocomplete="off" />
+      <p class="hint" data-i18n="apiKeyHint"></p>
+      <label for="eleven-key" data-i18n="elevenKeyLabel"></label>
+      <input id="eleven-key" type="password" placeholder="sk_..." autocomplete="off" />
+      <p class="hint" data-i18n="elevenKeyHint"></p>
+      <label for="gemini-key" data-i18n="geminiKeyLabel"></label>
+      <input id="gemini-key" type="password" placeholder="AIza..." autocomplete="off" />
+      <p class="hint" data-i18n="geminiKeyHint"></p>
+      <label for="song-length" data-i18n="songLengthLabel"></label>
+      <select id="song-length">
+        <option value="short" data-i18n="songShort"></option>
+        <option value="full" data-i18n="songFull"></option>
+      </select>
+      <label class="check"><input id="opt-secret" type="checkbox" checked /> <span data-i18n="optSecret"></span></label>
+      <label class="check"><input id="opt-twist" type="checkbox" checked /> <span data-i18n="optTwist"></span></label>
+      <label class="check xmas-check"><input id="opt-xmas" type="checkbox" /> <span data-i18n="optXmas"></span></label>
+      <div class="row-end">
+        <button class="btn ghost" value="cancel" data-i18n="cancel">Annuler</button>
+        <button class="btn" id="save-settings" value="save" data-i18n="save">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="music.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

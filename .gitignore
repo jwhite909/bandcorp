@@ -1,0 +1,8 @@
+# Système
+.DS_Store
+
+# Documents internes (version en ligne, non publics)
+PLAN.md
+
+# Réglages locaux de Claude Code
+.claude/
